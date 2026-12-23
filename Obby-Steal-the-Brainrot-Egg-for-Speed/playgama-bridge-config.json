@@ -1,0 +1,57 @@
+{
+    "$schema": "https://bridge.playgama.com/v2/stable/schema.json",
+    "platforms": {
+        "vk": {
+            "appId": "54991250"
+        }
+    },
+    "advertisement": {
+        "interstitial": {
+            "preloadOnStart": true
+        },
+        "rewarded": {
+            "preloadOnStart": true
+        },
+        "useBuiltInErrorPopup": true,
+        "backfillId": "",
+        "advancedBanners": {
+            "menus": {
+                "action": "show",
+                "default": [ { "width": "25%", "height": "8%", "bottom": "1%", "left": "37.5%" } ],
+                "mobile:portrait": [ { "width": "100%", "height": "8%", "bottom": "0%", "left": "0%" } ]
+            }
+        }
+    },
+    "payments": [
+        {
+            "id": "vip_coins_x2"
+        },
+        {
+            "id": "vip_strength_x2"
+        },
+        {
+            "id": "vip_autoclick"
+        },
+        {
+            "id": "vip_no_ads"
+        }
+    ],
+    "leaderboards": [
+        {
+            "id": "topstrength"
+        },
+        {
+            "id": "topcoins"
+        },
+        {
+            "id": "toptimes"
+        }
+    ],
+    "saas": {
+        "publicToken": "cmw9qaba10gvlog0hobpqexkd",
+        "leaderboards": {
+            "platforms": ["playgama", "qa_tool"]
+        }
+    },
+    "sendAnalyticsEvents": true
+}
