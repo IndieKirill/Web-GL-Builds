@@ -23,12 +23,36 @@
                 top: 0px;
                 left: 0px;
             }
+            /* Экран загрузки Playgama: убираем логотип и подпись площадки, оставляем ровный фон и нейтральную полоску прогресса. */
+            #loading-overlay {
+                background: #242424 !important;
+            }
+            #loading-overlay > * {
+                display: none !important;
+            }
+            #loading-overlay::after {
+                content: "";
+                position: absolute;
+                left: 50%;
+                top: 50%;
+                width: min(240px, 50vw);
+                height: 6px;
+                transform: translate(-50%, -50%);
+                border-radius: 3px;
+                background: linear-gradient(90deg, #4a4a4a 0%, #9a9a9a 50%, #4a4a4a 100%);
+                background-size: 200% 100%;
+                animation: loading-strip 1.2s linear infinite;
+            }
+            @keyframes loading-strip {
+                0% { background-position: 200% 0; }
+                100% { background-position: -200% 0; }
+            }
         </style>
     </head>
     <body>
         <canvas id="canvas" class="fullscreen-canvas"></canvas>
         <script src="./playgama-bridge-unity.js"></script>
     
-<script>console.log('%c' + '[PluginYG2 v2.01] [Build: 104] [Platform: YandexGames]', 'color: #FFDF73; background-color: #454545');</script>
+<script>console.log('%c' + '[PluginYG2 v2.01] [Build: 105] [Platform: YandexGames]', 'color: #FFDF73; background-color: #454545');</script>
 </body>
 </html>
