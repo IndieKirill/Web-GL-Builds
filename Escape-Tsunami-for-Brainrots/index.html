@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en-us">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+        <title>Шаблонный проект</title>
+        <link rel="preconnect" href="https://bridge.playgama.com">
+        <link rel="preload" href="Build/cf2d0b20465912e1fdcbbc9f923dd49a.wasm" as="fetch" type="application/wasm" crossorigin>
+        <link rel="preload" href="Build/b3f7c8077ce53172092ef7bdfc167c96.data" as="fetch" crossorigin>
+        <link rel="preload" href="Build/25d52c741ce3e0e9b81e4472f71aaafb.framework.js" as="script">
+        <style>
+            html, body {
+                width: 100%;
+                height: 100%;
+                padding: 0px;
+                margin: 0px;
+            }
+            .fullscreen-canvas {
+                background: #242424;
+                width: 100%;
+                height: 100%;
+                position: absolute;
+                top: 0px;
+                left: 0px;
+            }
+            #loading-overlay {
+                background: #242424 !important;
+            }
+            #loading-overlay > * {
+                display: none !important;
+            }
+            #loading-overlay::after {
+                content: "";
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                width: 180px;
+                height: 4px;
+                margin: -2px 0 0 -90px;
+                border-radius: 2px;
+                background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.9) 50%, rgba(255, 255, 255, 0) 100%);
+                background-size: 40% 100%;
+                background-repeat: no-repeat;
+                animation: loading-strip 1.2s ease-in-out infinite;
+            }
+            @keyframes loading-strip {
+                0% { background-position: -60% 0; }
+                100% { background-position: 160% 0; }
+            }
+        </style>
+    </head>
+    <body>
+        <canvas id="canvas" class="fullscreen-canvas"></canvas>
+        <script src="./playgama-bridge-unity.js"></script>
+    
+<script>console.log('%c' + '[PluginYG2 v2.01] [Build: 97] [Platform: YandexGames]', 'color: #FFDF73; background-color: #454545');</script>
+</body>
+</html>
