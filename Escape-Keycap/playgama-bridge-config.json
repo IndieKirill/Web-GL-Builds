@@ -42,5 +42,11 @@
             "id": "toptimes"
         }
     ],
+    "saas": {
+        "publicToken": "cmy7avjjcf2u6l90h71thvwjn",
+        "leaderboards": {
+            "platforms": ["playgama", "qa_tool"]
+        }
+    },
     "sendAnalyticsEvents": true
 }

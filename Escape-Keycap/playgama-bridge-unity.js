@@ -207,17 +207,17 @@ function subscribeBridgeEvents() {
 // лучше игра без площадки, чем навсегда зависший экран загрузки.
 function startUnity() {
     let unityLoader = document.createElement('script')
-    unityLoader.src = 'Build/a1f6abe2732c792a1cac9c902269d1a4.loader.js'
-    unityLoader.onerror = () => showPageError('Не загрузился файл игры: Build/a1f6abe2732c792a1cac9c902269d1a4.loader.js')
+    unityLoader.src = 'Build/43d4125fb263c4cce0bd549172bc0885.loader.js'
+    unityLoader.onerror = () => showPageError('Не загрузился файл игры: Build/43d4125fb263c4cce0bd549172bc0885.loader.js')
     unityLoader.onload = () => {
         let loading
         try {
             loading = createUnityInstance(
                 CANVAS,
                 {
-                    dataUrl: 'Build/6fa9ac360833c9e4e06d7b5ba0d5820f.data',
+                    dataUrl: 'Build/6aa98927896c41e3149f2a8ad6c4a713.data',
                     frameworkUrl: 'Build/88f33309ac8f491c969e56e4f5fb9627.framework.js',
-                    codeUrl: 'Build/c810961c72b6a445109aa79183c4d3ef.wasm',
+                    codeUrl: 'Build/856b6af1b93a414d572d1f495cd5a05f.wasm',
                     streamingAssetsUrl: 'StreamingAssets',
                     companyName: 'Студия Лоу-поли Геймс',
                     productName: 'Шаблонный проект',
