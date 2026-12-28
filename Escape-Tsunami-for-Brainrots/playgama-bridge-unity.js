@@ -10,8 +10,26 @@ const STORAGE_DATA_SEPARATOR = '{bridge_data_separator}'
 const STORAGE_KEYS_SEPARATOR = '{bridge_keys_separator}'
 const STORAGE_VALUES_SEPARATOR = '{bridge_values_separator}'
 
-// Ключ, под которым игра хранит весь свой прогресс (совпадает с TemplatePlatform.SavesKey).
-const SAVE_KEY = 'obby_template_saves_v1'
+// Ключ, под которым игра хранит весь свой прогресс. Строится из Product Name
+// так же, как TemplatePlatform.SavesKey в C# (Application.productName): игры
+// на одном домене GitHub Pages не должны подхватывать сохранения друг друга.
+function buildSaveKey(productName) {
+    let slug = ''
+    let separatorPending = false
+    for (const ch of String(productName || '').trim()) {
+        if (/[\p{L}\p{N}_-]/u.test(ch)) {
+            if (separatorPending && slug.length > 0) {
+                slug += '_'
+            }
+            separatorPending = false
+            slug += ch.toLowerCase()
+        } else if (slug.length > 0) {
+            separatorPending = true
+        }
+    }
+    return 'obby_saves_' + (slug || 'obby_template') + '_v1'
+}
+const SAVE_KEY = buildSaveKey('Escape Tsunami for Brainrots')
 // Сюда страница кладёт заранее прочитанное сохранение. Игра забирает его
 // синхронно в самом начале, поэтому монеты, сила и скины видны сразу.
 window.templatePlatformPrefetchedSave = null
@@ -207,20 +225,20 @@ function subscribeBridgeEvents() {
 // лучше игра без площадки, чем навсегда зависший экран загрузки.
 function startUnity() {
     let unityLoader = document.createElement('script')
-    unityLoader.src = 'Build/ccd2794fb12cbd43af21125023e76e4a.loader.js'
-    unityLoader.onerror = () => showPageError('Не загрузился файл игры: Build/ccd2794fb12cbd43af21125023e76e4a.loader.js')
+    unityLoader.src = 'Build/77cd8f7c2958aaaca557322bf9a2800d.loader.js'
+    unityLoader.onerror = () => showPageError('Не загрузился файл игры: Build/77cd8f7c2958aaaca557322bf9a2800d.loader.js')
     unityLoader.onload = () => {
         let loading
         try {
             loading = createUnityInstance(
                 CANVAS,
                 {
-                    dataUrl: 'Build/b3f7c8077ce53172092ef7bdfc167c96.data',
-                    frameworkUrl: 'Build/25d52c741ce3e0e9b81e4472f71aaafb.framework.js',
-                    codeUrl: 'Build/cf2d0b20465912e1fdcbbc9f923dd49a.wasm',
+                    dataUrl: 'Build/385ce06ce665f89a3f500a76d1711230.data',
+                    frameworkUrl: 'Build/739f8391448d8687dda3d47f0d2ba57c.framework.js',
+                    codeUrl: 'Build/cc8c11c16a04b225cf73e611cb085e82.wasm',
                     streamingAssetsUrl: 'StreamingAssets',
                     companyName: 'Студия Лоу-поли Геймс',
-                    productName: 'Шаблонный проект',
+                    productName: 'Escape Tsunami for Brainrots',
                     productVersion: '1.0.0',
                     // matchWebGLToCanvasSize: false, // Uncomment this to separately control WebGL canvas render size and DOM element size.
                     // devicePixelRatio: 1, // Uncomment this to override low DPI rendering on high DPI displays.

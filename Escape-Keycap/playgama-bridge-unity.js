@@ -10,8 +10,26 @@ const STORAGE_DATA_SEPARATOR = '{bridge_data_separator}'
 const STORAGE_KEYS_SEPARATOR = '{bridge_keys_separator}'
 const STORAGE_VALUES_SEPARATOR = '{bridge_values_separator}'
 
-// Ключ, под которым игра хранит весь свой прогресс (совпадает с TemplatePlatform.SavesKey).
-const SAVE_KEY = 'obby_template_saves_v1'
+// Ключ, под которым игра хранит весь свой прогресс. Строится из Product Name
+// так же, как TemplatePlatform.SavesKey в C# (Application.productName): игры
+// на одном домене GitHub Pages не должны подхватывать сохранения друг друга.
+function buildSaveKey(productName) {
+    let slug = ''
+    let separatorPending = false
+    for (const ch of String(productName || '').trim()) {
+        if (/[\p{L}\p{N}_-]/u.test(ch)) {
+            if (separatorPending && slug.length > 0) {
+                slug += '_'
+            }
+            separatorPending = false
+            slug += ch.toLowerCase()
+        } else if (slug.length > 0) {
+            separatorPending = true
+        }
+    }
+    return 'obby_saves_' + (slug || 'obby_template') + '_v1'
+}
+const SAVE_KEY = buildSaveKey('Speed Keyboard Escape 3')
 // Сюда страница кладёт заранее прочитанное сохранение. Игра забирает его
 // синхронно в самом начале, поэтому монеты, сила и скины видны сразу.
 window.templatePlatformPrefetchedSave = null
@@ -207,20 +225,20 @@ function subscribeBridgeEvents() {
 // лучше игра без площадки, чем навсегда зависший экран загрузки.
 function startUnity() {
     let unityLoader = document.createElement('script')
-    unityLoader.src = 'Build/43d4125fb263c4cce0bd549172bc0885.loader.js'
-    unityLoader.onerror = () => showPageError('Не загрузился файл игры: Build/43d4125fb263c4cce0bd549172bc0885.loader.js')
+    unityLoader.src = 'Build/9aee70ce8e856241c94a2cbe4ef62d5c.loader.js'
+    unityLoader.onerror = () => showPageError('Не загрузился файл игры: Build/9aee70ce8e856241c94a2cbe4ef62d5c.loader.js')
     unityLoader.onload = () => {
         let loading
         try {
             loading = createUnityInstance(
                 CANVAS,
                 {
-                    dataUrl: 'Build/6aa98927896c41e3149f2a8ad6c4a713.data',
+                    dataUrl: 'Build/4cf24d5306f8e5c6944996025ff9316a.data',
                     frameworkUrl: 'Build/88f33309ac8f491c969e56e4f5fb9627.framework.js',
-                    codeUrl: 'Build/856b6af1b93a414d572d1f495cd5a05f.wasm',
+                    codeUrl: 'Build/a1a729fab2218ccbc080f70cd146f4a8.wasm',
                     streamingAssetsUrl: 'StreamingAssets',
                     companyName: 'Студия Лоу-поли Геймс',
-                    productName: 'Шаблонный проект',
+                    productName: 'Speed Keyboard Escape 3',
                     productVersion: '1.0.0',
                     // matchWebGLToCanvasSize: false, // Uncomment this to separately control WebGL canvas render size and DOM element size.
                     // devicePixelRatio: 1, // Uncomment this to override low DPI rendering on high DPI displays.
