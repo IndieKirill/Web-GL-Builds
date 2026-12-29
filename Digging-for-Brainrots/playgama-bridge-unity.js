@@ -225,17 +225,17 @@ function subscribeBridgeEvents() {
 // лучше игра без площадки, чем навсегда зависший экран загрузки.
 function startUnity() {
     let unityLoader = document.createElement('script')
-    unityLoader.src = 'Build/a55293bc19e532ede34c0d51e1a9ba9b.loader.js'
-    unityLoader.onerror = () => showPageError('Не загрузился файл игры: Build/a55293bc19e532ede34c0d51e1a9ba9b.loader.js')
+    unityLoader.src = 'Build/2e29af3e386a074e501088640143257e.loader.js'
+    unityLoader.onerror = () => showPageError('Не загрузился файл игры: Build/2e29af3e386a074e501088640143257e.loader.js')
     unityLoader.onload = () => {
         let loading
         try {
             loading = createUnityInstance(
                 CANVAS,
                 {
-                    dataUrl: 'Build/8407d4cd29c2ad156de7ff1a5c45189e.data',
-                    frameworkUrl: 'Build/53c175d2164e3e6fdcdea92b79d2f58a.framework.js',
-                    codeUrl: 'Build/8e7a68a7941f841a77c5b2c57a8fac7c.wasm',
+                    dataUrl: 'Build/9b8896ca0b2094b789886b314a5d7f26.data',
+                    frameworkUrl: 'Build/9748eb782ea9fada61a052339d5b8fcc.framework.js',
+                    codeUrl: 'Build/ffbf7865860c7be9003b8e04b603c958.wasm',
                     streamingAssetsUrl: 'StreamingAssets',
                     companyName: 'Студия Лоу-поли Геймс',
                     productName: 'Obby Digging for Brainrots',
