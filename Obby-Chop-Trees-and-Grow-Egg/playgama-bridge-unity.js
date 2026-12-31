@@ -233,7 +233,7 @@ function startUnity() {
             loading = createUnityInstance(
                 CANVAS,
                 {
-                    dataUrl: 'Build/5c9ce93bae74f14aac7f142cc359e664.data',
+                    dataUrl: 'Build/1684f401910d522d417076a766e4a9ce.data',
                     frameworkUrl: 'Build/6cda3b58dbd340ff57abeba7d1fc815c.framework.js',
                     codeUrl: 'Build/fb8f801fa4ff4cacdf8c3d21d9e70207.wasm',
                     streamingAssetsUrl: 'StreamingAssets',
