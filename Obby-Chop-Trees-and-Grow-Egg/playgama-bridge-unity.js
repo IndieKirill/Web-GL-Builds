@@ -225,17 +225,17 @@ function subscribeBridgeEvents() {
 // лучше игра без площадки, чем навсегда зависший экран загрузки.
 function startUnity() {
     let unityLoader = document.createElement('script')
-    unityLoader.src = 'Build/7d40e95e9678bf0d66a5dea4560f8702.loader.js'
-    unityLoader.onerror = () => showPageError('Не загрузился файл игры: Build/7d40e95e9678bf0d66a5dea4560f8702.loader.js')
+    unityLoader.src = 'Build/a7723e85b77ad299b7434e695fe312c8.loader.js'
+    unityLoader.onerror = () => showPageError('Не загрузился файл игры: Build/a7723e85b77ad299b7434e695fe312c8.loader.js')
     unityLoader.onload = () => {
         let loading
         try {
             loading = createUnityInstance(
                 CANVAS,
                 {
-                    dataUrl: 'Build/e6232bc67af4f1c955b14afb930ae410.data',
-                    frameworkUrl: 'Build/6cda3b58dbd340ff57abeba7d1fc815c.framework.js',
-                    codeUrl: 'Build/9097c87cf6b16cc64f192cb9ada00098.wasm',
+                    dataUrl: 'Build/b5d6e1f518fd3280a78d1cf9d156491c.data',
+                    frameworkUrl: 'Build/53677e5923f0c3aa68f4ac778e58965d.framework.js',
+                    codeUrl: 'Build/e69d55f18bf8db063aa2574fa07afab6.wasm',
                     streamingAssetsUrl: 'StreamingAssets',
                     companyName: 'Студия Лоу-поли Геймс',
                     productName: 'Obby Chop Trees and Grow Egg',
